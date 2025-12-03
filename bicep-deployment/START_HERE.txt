@@ -1,0 +1,256 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║   🎯 AZURE API PROTECTION ARCHITECTURE - DEPLOYMENT READY                    ║
+║                                                                              ║
+║   Arquitectura completa de protección de APIs usando                        ║
+║   Application Gateway + API Management + Azure PaaS Services                ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📦 CONTENIDO ENTREGADO
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ PLANTILLAS BICEP
+   ├─ main.bicep                  → Plantilla principal orquestadora
+   ├─ main.bicepparam             → Parámetros configurables
+   └─ modules/                    → 6 módulos especializados
+      ├─ network.bicep            → VNet + NSGs + Subnets
+      ├─ apim.bicep               → API Management (modo interno)
+      ├─ app-gateway.bicep        → Application Gateway + WAF
+      ├─ aks.bicep                → Azure Kubernetes Service
+      ├─ ase.bicep                → App Service Environment
+      └─ sql-mi.bicep             → SQL Managed Instance
+
+✅ SCRIPTS DE AUTOMATIZACIÓN
+   ├─ deploy.ps1                  → Despliegue automatizado completo
+   ├─ test-architecture.ps1       → Suite de pruebas interactivas
+   └─ cleanup.ps1                 → Limpieza segura de recursos
+
+✅ DOCUMENTACIÓN COMPLETA
+   ├─ README.md                   → Guía completa (detallada)
+   ├─ QUICKSTART.md               → Inicio rápido (5 minutos)
+   ├─ ARCHITECTURE.md             → Diagramas y documentación técnica
+   └─ PROJECT_SUMMARY.md          → Resumen ejecutivo del proyecto
+
+
+🏗️ ARQUITECTURA DESPLEGADA
+═══════════════════════════════════════════════════════════════════════════════
+
+   Internet
+      │
+      ▼
+   ┌────────────────────────────────────────────────────┐
+   │  Application Gateway (WAF v2)                      │
+   │  • OWASP 3.2 Protection                            │
+   │  • Bot Protection                                  │
+   │  • Rate Limiting                                   │
+   │  • URL Path Routing                                │
+   └────────────────┬───────────────────────────────────┘
+                    │
+      ┌─────────────┴─────────────┐
+      ▼                           ▼
+   /external/*              /internal/*
+      │                           │
+      └─────────────┬─────────────┘
+                    ▼
+   ┌────────────────────────────────────────────────────┐
+   │  API Management (Internal VNET)                    │
+   │  • Private IP Only                                 │
+   │  • Policy Engine                                   │
+   │  • Subscription Management                         │
+   └────────────────┬───────────────────────────────────┘
+                    │
+      ┌─────────────┴─────────────┬─────────────┐
+      ▼                           ▼             ▼
+   ┌─────────┐              ┌─────────┐    ┌─────────┐
+   │   AKS   │              │   ASE   │    │ SQL MI  │
+   │ Backend │              │ Backend │    │   DB    │
+   └─────────┘              └─────────┘    └─────────┘
+
+
+💰 COSTOS ESTIMADOS
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────┬──────────────┬────────────────────┐
+│ Configuración           │ Componentes  │ Costo Mensual      │
+├─────────────────────────┼──────────────┼────────────────────┤
+│ 🟢 BÁSICA (DEMO)        │ APIM Dev     │ ~$455/mes          │
+│                         │ AppGW WAF v2 │ (~$15/día)         │
+│                         │ AKS (2 nodos)│                    │
+├─────────────────────────┼──────────────┼────────────────────┤
+│ 🟡 INTERMEDIA           │ + ASE        │ ~$1,455/mes        │
+│                         │              │ (~$48/día)         │
+├─────────────────────────┼──────────────┼────────────────────┤
+│ 🔴 COMPLETA             │ + SQL MI     │ ~$7,944/mes        │
+│                         │ + DDoS       │ (~$265/día)        │
+└─────────────────────────┴──────────────┴────────────────────┘
+
+💡 RECOMENDACIÓN: Usa configuración básica para demos
+
+
+🚀 INICIO RÁPIDO - 3 COMANDOS
+═══════════════════════════════════════════════════════════════════════════════
+
+   1️⃣  Editar parámetros (tu email)
+   ─────────────────────────────────
+   code main.bicepparam
+
+
+   2️⃣  Desplegar arquitectura (~45 min)
+   ─────────────────────────────────
+   .\deploy.ps1 -ResourceGroupName "rg-apim-demo" -Location "eastus"
+
+
+   3️⃣  Probar funcionamiento
+   ─────────────────────────────────
+   .\test-architecture.ps1 -ResourceGroupName "rg-apim-demo"
+
+
+   4️⃣  Limpiar recursos (después)
+   ─────────────────────────────────
+   .\cleanup.ps1 -ResourceGroupName "rg-apim-demo"
+
+
+🎯 COMPONENTES CLAVE PARA TU DEMO
+═══════════════════════════════════════════════════════════════════════════════
+
+1. VIRTUAL NETWORK (10.0.0.0/16)
+   └─ 5 Subnets segregadas con NSGs
+   
+2. APPLICATION GATEWAY
+   └─ WAF con OWASP 3.2 + Bot Protection
+   
+3. API MANAGEMENT
+   └─ Modo VNET interno (no expuesto)
+   
+4. AZURE KUBERNETES SERVICE
+   └─ 2-5 nodos con autoscaling
+   
+5. APP SERVICE ENVIRONMENT
+   └─ Hosting aislado IsolatedV2
+   
+6. SQL MANAGED INSTANCE
+   └─ Base de datos privada
+
+
+🔐 SEGURIDAD IMPLEMENTADA
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Web Application Firewall (OWASP 3.2)
+✅ Network Security Groups en todas las subnets
+✅ API Management en modo privado (Internal VNET)
+✅ Bot Protection habilitado
+✅ Rate Limiting configurado
+✅ TLS 1.2+ obligatorio (TLS 1.0/1.1 deshabilitado)
+✅ Managed Identities para servicios
+✅ Key Vault integration para certificados
+✅ Private IPs para comunicación interna
+✅ Sink Pool para rutas no autorizadas
+
+
+📋 CHECKLIST ANTES DE LA DEMO CON EL CLIENTE
+═══════════════════════════════════════════════════════════════════════════════
+
+□ Desplegar la noche anterior (tarda 45-60 minutos)
+□ Verificar que todos los recursos estén "Running"
+□ Probar las URLs del Application Gateway
+□ Verificar acceso al Portal de APIM
+□ Obtener Subscription Keys de APIM
+□ Preparar ejemplos de llamadas API
+□ Revisar logs y métricas en Azure Monitor
+□ Tener listo el script de limpieza para después
+
+
+📚 ARCHIVOS DE REFERENCIA RÁPIDA
+═══════════════════════════════════════════════════════════════════════════════
+
+🟢 NUEVO AL PROYECTO
+   → Leer: QUICKSTART.md (5 minutos)
+
+🟡 NECESITAS DETALLES
+   → Leer: README.md (completo)
+
+🟣 QUIERES ENTENDER LA ARQUITECTURA
+   → Leer: ARCHITECTURE.md (con diagramas)
+
+🔵 RESUMEN EJECUTIVO
+   → Leer: PROJECT_SUMMARY.md
+
+
+🎓 CONCEPTOS CLAVE PARA EXPLICAR
+═══════════════════════════════════════════════════════════════════════════════
+
+1. DEFENSE IN DEPTH
+   Internet → WAF → App Gateway → APIM → Backend
+   
+2. VNET INTEGRATION
+   APIM en modo interno = no expuesto a Internet
+   
+3. URL PATH ROUTING
+   /external/* → Permitido desde Internet
+   /internal/* → Solo desde VNET
+   Otros       → Sink Pool (bloqueado)
+   
+4. NETWORK SEGMENTATION
+   Cada servicio en su propia subnet con NSG
+   
+5. PAAS BENEFITS
+   • No gestión de infraestructura
+   • Autoscaling automático
+   • Alta disponibilidad built-in
+   • Actualizaciones gestionadas
+
+
+⚠️ ADVERTENCIAS IMPORTANTES
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️  TIEMPO DE DESPLIEGUE
+    • Configuración básica: 45-60 minutos
+    • Con SQL MI: 4-5 horas (se despliega muy lento)
+    • Con ASE: 2-3 horas
+
+⚠️  COSTOS
+    • La demo básica cuesta ~$15/día
+    • SQL MI y ASE incrementan significativamente el costo
+    • ¡IMPORTANTE! Eliminar recursos después de la demo
+
+⚠️  APIM DEPLOYMENT
+    • API Management tarda 30-45 minutos en desplegarse
+    • Es completamente normal, no te preocupes
+    • Verifica el estado con: az apim show
+
+
+✅ VALIDACIONES PRE-DESPLIEGUE
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Azure CLI instalado y actualizado
+✓ PowerShell 7+ disponible
+✓ Sesión iniciada en Azure (az login)
+✓ Suscripción seleccionada correctamente
+✓ Email configurado en main.bicepparam
+✓ Cuotas suficientes en la región elegida
+
+
+🎉 TODO LISTO PARA TU DEMO
+═══════════════════════════════════════════════════════════════════════════════
+
+Este proyecto incluye:
+
+✅ Arquitectura de referencia oficial de Microsoft
+✅ Código Bicep production-ready
+✅ Scripts de automatización completos
+✅ Documentación exhaustiva en español
+✅ Costos optimizados para demos
+✅ Fácil de desplegar y limpiar
+
+═══════════════════════════════════════════════════════════════════════════════
+
+               🚀 ¡ÉXITO EN TU DEMO DE AZURE FUNDAMENTALS! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📧 Para soporte: Consulta README.md o ARCHITECTURE.md
+🔗 Arquitectura oficial: https://learn.microsoft.com/azure/architecture/
+    web-apps/api-management/architectures/protect-apis
+
+Versión: 1.0 | Noviembre 2025 | Español

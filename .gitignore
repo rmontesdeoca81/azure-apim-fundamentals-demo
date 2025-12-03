@@ -1,0 +1,50 @@
+# Azure Functions
+functions/.python_packages/
+functions/__pycache__/
+functions/.venv/
+functions/local.settings.json
+functions/.vscode/
+
+# Python
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Bicep
+*.params.json
+!main.parameters.json
+!main.bicepparam.example
+deployment-outputs.json
+
+# PowerShell
+*.log
+
+# IDE
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Azure
+*.publishsettings
+*.azurePubxml
+
+# Sensitive information
+*.key
+*.pem
+*.cer
+*secrets*

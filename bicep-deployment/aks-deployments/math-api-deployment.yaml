@@ -1,0 +1,66 @@
+# Math API Deployment for AKS
+# Containerized version of the Math Function
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: math-api
+  namespace: default
+  labels:
+    app: math-api
+    demo: apim-protection
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: math-api
+  template:
+    metadata:
+      labels:
+        app: math-api
+    spec:
+      containers:
+      - name: math-api
+        image: <ACR_NAME>.azurecr.io/math-api:latest
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: math-api-service
+  namespace: default
+  labels:
+    app: math-api
+spec:
+  type: ClusterIP
+  selector:
+    app: math-api
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP

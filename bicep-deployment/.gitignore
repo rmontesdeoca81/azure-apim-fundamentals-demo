@@ -1,0 +1,50 @@
+# Azure Bicep Deployment - .gitignore
+
+# Azure credentials
+*.publishsettings
+*.azurePubxml
+
+# Bicep lock files
+*.lock
+
+# Logs
+*.log
+
+# Exports
+exports/
+*.export/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Secrets and sensitive data
+*.secret
+secrets.json
+.env
+.env.local
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PowerShell
+*.ps1.backup
+
+# Azure CLI
+.azure/
+
+# Terraform (if used)
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal notes
+notes.txt
+TODO.md
+*.personal.md

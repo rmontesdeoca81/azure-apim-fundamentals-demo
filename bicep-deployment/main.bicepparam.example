@@ -1,0 +1,148 @@
+# ============================================================================
+# EJEMPLO DE CONFIGURACIÓN DE PARÁMETROS
+# Copia este contenido a main.bicepparam y ajusta los valores
+# ============================================================================
+
+using './main.bicep'
+
+// ============================================================================
+// PARÁMETROS BÁSICOS (REQUERIDOS)
+// ============================================================================
+
+// Nombre del proyecto (3-10 caracteres, sin espacios ni caracteres especiales)
+// Este nombre se usa como prefijo para todos los recursos
+param projectName = 'apidemo'
+
+// Ambiente de despliegue
+param environment = 'dev'
+
+// ⚠️ IMPORTANTE: Configura tu email real aquí
+// Este email se usará para notificaciones de API Management
+param apimPublisherEmail = 'reynaldom@microsoft.com'
+
+// Nombre de tu organización
+param apimPublisherName = 'Tu Empresa Inc'
+
+// ============================================================================
+// CONFIGURACIÓN DE COSTOS
+// ============================================================================
+
+// SKU de API Management
+// 'Developer' = ~$50/mes (sin SLA, para dev/test) ✅ RECOMENDADO PARA DEMO
+// 'Premium' = ~$2,900/mes (producción, multi-region, VNet)
+param apimSku = 'Developer'
+
+// ============================================================================
+// SEGURIDAD Y ACCESO
+// ============================================================================
+
+// IP permitida para acceso al Application Gateway
+// Opciones:
+//   '*' = Permite todo el tráfico de Internet (para demos públicas)
+//   'TU_IP' = Solo tu IP (más seguro para testing)
+// Obtén tu IP en: https://whatismyipaddress.com/
+param allowedSourceIP = '*'
+
+// Credenciales de SQL Managed Instance (si lo habilitas)
+// ⚠️ Cambiar estas credenciales en producción
+param sqlAdminUsername = 'sqladmin'
+param sqlAdminPassword = 'P@ssw0rd1234!Complex'  // Min 16 caracteres
+
+// ============================================================================
+// COMPONENTES OPCIONALES
+// ============================================================================
+
+// Azure Kubernetes Service
+// Recomendado: true para tener un backend de ejemplo
+// Costo: ~$150/mes (2 nodos D2s_v3)
+param enableAKS = true
+
+// App Service Environment v3
+// ⚠️ Alto costo: ~$1,000/mes
+// Solo habilitar si necesitas mostrar hosting aislado
+param enableASE = false
+
+// SQL Managed Instance
+// ⚠️ Alto costo: ~$700/mes
+// ⚠️ Tiempo de despliegue: 4-5 horas
+// Solo habilitar si necesitas mostrar bases de datos
+param enableSqlMI = false
+
+// Azure DDoS Protection Plan
+// ⚠️ Muy alto costo: ~$2,944/mes
+// NO recomendado para demos
+param enableDDoSProtection = false
+
+// ============================================================================
+// TAGS
+// ============================================================================
+
+param tags = {
+  Environment: 'Development'
+  Project: 'Azure Fundamentals Demo'
+  Owner: 'TU_NOMBRE'
+  Department: 'IT'
+  CostCenter: 'Training'
+  Purpose: 'Customer Demo'
+  CreatedBy: 'Bicep'
+  CreatedDate: '2025-11-28'
+  ExpirationDate: '2025-12-31'
+  AutoShutdown: 'true'
+}
+
+// ============================================================================
+// NOTAS DE CONFIGURACIÓN
+// ============================================================================
+
+/*
+
+CONFIGURACIONES RECOMENDADAS SEGÚN CASO DE USO:
+
+1. DEMO BÁSICA (Budget-friendly):
+   ✅ enableAKS = true
+   ❌ enableASE = false
+   ❌ enableSqlMI = false
+   ❌ enableDDoSProtection = false
+   💰 Costo: ~$455/mes (~$15/día)
+
+2. DEMO INTERMEDIA (Mostrar más servicios):
+   ✅ enableAKS = true
+   ✅ enableASE = true
+   ❌ enableSqlMI = false
+   ❌ enableDDoSProtection = false
+   💰 Costo: ~$1,455/mes (~$48/día)
+
+3. DEMO COMPLETA (Todos los servicios):
+   ✅ enableAKS = true
+   ✅ enableASE = true
+   ✅ enableSqlMI = true
+   ⚠️  enableDDoSProtection = false (muy caro)
+   💰 Costo: ~$5,000/mes (~$167/día)
+   ⏱️  Tiempo: 4-5 horas de despliegue
+
+4. PRODUCCIÓN:
+   ✅ apimSku = 'Premium'
+   ✅ enableAKS = true
+   ✅ enableASE = true (si necesitas aislamiento)
+   ✅ enableSqlMI = true (si necesitas SQL Server)
+   ✅ enableDDoSProtection = true
+   💰 Costo: ~$7,944/mes
+
+RECOMENDACIÓN PARA TU DEMO:
+- Usa la configuración BÁSICA
+- Despliega la noche anterior a la demo
+- Elimina los recursos después con: .\cleanup.ps1
+
+TIEMPO DE DESPLIEGUE:
+- Básica: 45-60 minutos
+- Con ASE: 2-3 horas
+- Con SQL MI: 4-5 horas
+
+REGIONES RECOMENDADAS:
+- East US (eastus)
+- East US 2 (eastus2)
+- West US 2 (westus2)
+- West Europe (westeurope)
+- North Europe (northeurope)
+
+*/

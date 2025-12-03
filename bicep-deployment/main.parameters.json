@@ -1,0 +1,64 @@
+using './main.bicep'
+
+// ============================================================================
+// PARÁMETROS DE CONFIGURACIÓN
+// Actualiza estos valores antes de desplegar
+// ============================================================================
+
+// Nombre del proyecto (3-10 caracteres, sin espacios)
+param projectName = 'apidemo'
+
+// Ambiente (dev, test, prod)
+param environment = 'dev'
+
+// Email del administrador de APIM
+param apimPublisherEmail = 'admin@contoso.com'
+
+// Nombre de la organización
+param apimPublisherName = 'Contoso'
+
+// SKU de APIM (Developer para demos, Premium para producción)
+param apimSku = 'Developer'
+
+// IP permitida para acceso (* para permitir todas)
+param allowedSourceIP = '*'
+
+// ============================================================================
+// CREDENCIALES SQL (solo si habilitarás SQL MI)
+// ============================================================================
+
+// Usuario admin SQL (solo si enableSqlMI = true)
+param sqlAdminUsername = 'sqladmin'
+
+// Contraseña admin SQL (solo si enableSqlMI = true)
+// Debe cumplir requisitos: 8+ caracteres, mayúsculas, minúsculas, números, símbolos
+param sqlAdminPassword = 'P@ssw0rd123!'
+
+// ============================================================================
+// OPCIONES DE DESPLIEGUE
+// ============================================================================
+
+// DDoS Protection (costo adicional ~$3000/mes)
+param enableDDoSProtection = false
+
+// SQL Managed Instance (alto costo, ~4 horas de deployment)
+param enableSqlMI = false
+
+// App Service Environment (alto costo)
+param enableASE = false
+
+// Azure Kubernetes Service (recomendado para esta demo)
+param enableAKS = true
+
+// ============================================================================
+// TAGS
+// ============================================================================
+
+param tags = {
+  Environment: environment
+  Project: projectName
+  ManagedBy: 'Bicep'
+  Purpose: 'Azure Fundamentals Demo'
+  DeployedBy: 'IaC'
+  Repository: 'https://github.com/your-org/azure-apim-demo'
+}
