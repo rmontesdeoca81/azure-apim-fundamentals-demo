@@ -60,5 +60,5 @@ param tags = {
   ManagedBy: 'Bicep'
   Purpose: 'Azure Fundamentals Demo'
   DeployedBy: 'IaC'
-  Repository: 'https://github.com/your-org/azure-apim-demo'
+  Repository: 'https://github.com/rmontesdeoca81/azure-apim-fundamentals-demo'
 }
